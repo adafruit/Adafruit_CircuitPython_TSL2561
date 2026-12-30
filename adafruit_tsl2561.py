@@ -190,7 +190,7 @@ class TSL2561:
     def cycles(self, value: int) -> None:
         current = self._read_register(_REGISTER_INT_CTRL)
         self.buf[0] = _COMMAND_BIT | _REGISTER_INT_CTRL
-        self.buf[1] = current | (value & 0x0F)
+        self.buf[1] = (current & 0x30) | (value & 0x0F)
         with self.i2c_device as i2c:
             i2c.write(self.buf, end=2)
 
